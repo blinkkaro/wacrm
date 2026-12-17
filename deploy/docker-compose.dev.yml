@@ -3,7 +3,7 @@
 name: wacrm
 services:
   wacrm:
-    image: ${WACRM_IMAGE:-ghcr.io/blinkkaro/wacrm}:${WACRM_TAG:-dev}
+    image: ${WACRM_IMAGE:-wacrm}:${WACRM_TAG:-dev}
     container_name: dev-wacrm
     env_file: .env
     environment:
