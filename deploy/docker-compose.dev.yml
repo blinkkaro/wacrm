@@ -1,0 +1,21 @@
+# Runs on the server in ~/wacrm (dev) — pulled image, no build here.
+# Server-only secrets live in ./.env on the server (chmod 600), never in git.
+name: wacrm
+services:
+  wacrm:
+    image: ${WACRM_IMAGE:-yashblinkkaro/wacrm}:${WACRM_TAG:-dev}
+    container_name: dev-wacrm
+    env_file: .env
+    environment:
+      PORT: 3000
+      NODE_OPTIONS: --max-old-space-size=300
+    ports:
+      - '127.0.0.1:3102:3000'
+    mem_limit: 450m
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD','node','-e',"fetch('http://localhost:3000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
